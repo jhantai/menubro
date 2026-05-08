@@ -413,16 +413,22 @@ function InputMode({ deck }) {
   }, [speedState?.idx, speedState?.done]);
 
   useEffect(() => {
-    if (speedState?.fb !== null && speedState?.fb !== undefined && !speedState.done) {
+    if (speedState?.fb !== null && speedState?.fb !== undefined && !speedState?.done) {
       const t = setTimeout(() => {
-        setSpeedState(s => s ? {...s, idx:s.idx+1, timeLeft:3, ans:"", fb:null} : s);
+        setSpeedState(s =>
+          s ? { ...s, idx: s.idx + 1, timeLeft: 3, ans: "", fb: null } : s
+        );
       }, 900);
+  
       return () => clearTimeout(t);
     }
-  }, [speedState?.fb]);
+  }, [speedState]);
 
-  useEffect(() => { if (speedState && !speedState.done && speedState.fb === null) inputRef.current?.focus(); }, [speedState?.idx, speedState?.fb]);
-
+  useEffect(() => {
+    if (speedState && !speedState.done && speedState.fb === null) {
+      inputRef.current?.focus();
+    }
+  }, [speedState]);
   const submitSpeed = () => {
     if (!speedState || speedState.fb !== null) return;
     clearInterval(timerRef.current);
