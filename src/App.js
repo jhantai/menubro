@@ -410,7 +410,7 @@ function InputMode({ deck }) {
       });
     }, 1000);
     return () => clearInterval(timerRef.current);
-  }, [speedState?.idx, speedState?.done]);
+  }, [speedState]);
 
   useEffect(() => {
     if (speedState?.fb !== null && speedState?.fb !== undefined && !speedState?.done) {
